@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Petit Génie</title>
+<meta name="claude:search" content="Application éducative en français pour enfants de 6 à 12 ans. On y fait des maths de 0 à 1000, on apprend l’alphabet, les animaux, le vocabulaire, des valeurs humaines et des personnages célèbres, et on joue à une course de voitures où il faut bien répondre pour avancer. Couleurs vives, gros boutons, étoiles à gagner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6df;--ink:#26264a;--card:#fff;--line:#26264a;--ok:#2fb36d;--no:#e5484d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b33;--ink:#fff4d6;--card:#2b2a52;--line:#fff4d6}}
+:root[data-theme="dark"]{--bg:#1c1b33;--ink:#fff4d6;--card:#2b2a52;--line:#fff4d6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;font-size:18px}
+#app{max-width:720px;margin:0 auto;padding:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid #4cc9f0;outline-offset:2px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.head h1{margin:0;font-size:2rem;font-weight:800}
+.badge{background:#ffc93c;color:#26264a;border-radius:99px;padding:4px 14px;font-weight:800;border:3px solid var(--line)}
+.hello{margin:0 0 14px;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:var(--c);color:#26264a;border:3px solid var(--line);border-radius:22px;padding:14px 8px;min-height:120px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:1.15rem}
+.tile span{font-size:2.6rem;line-height:1}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:1.3rem}
+.top span{margin-left:auto;font-weight:700}
+.back{border:3px solid var(--line);background:var(--card);border-radius:14px;width:48px;height:48px;font-size:1.4rem}
+.card{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px;text-align:center}
+.big{font-size:5rem;line-height:1.1;min-height:1em}
+.q{font-size:1.35rem;font-weight:700;margin:6px 0 14px}
+.snd{background:#4cc9f0;color:#26264a;border:3px solid var(--line);border-radius:99px;padding:4px 16px;margin-bottom:10px;font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:64px;border:3px solid var(--line);border-radius:18px;background:var(--card);font-weight:800;font-size:1.25rem;padding:8px}
+.opt.good{background:var(--ok);color:#fff}.opt.bad{background:var(--no);color:#fff}
+.why{min-height:1.5em;margin-top:12px;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.tile2{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;min-height:92px;justify-content:center}
+.tile2 b{font-size:2.2rem;line-height:1.1}.tile2 small{font-weight:700;font-size:.95rem}
+.info{margin:14px 0;padding:14px;background:#ffc93c;color:#26264a;border:3px solid var(--line);border-radius:18px;font-weight:700;min-height:70px}
+.play,.big-btn{display:block;width:100%;min-height:60px;border:3px solid var(--line);border-radius:18px;background:#7bd88f;color:#26264a;font-weight:800;font-size:1.3rem;box-shadow:0 5px 0 var(--line);margin-top:10px}
+.track{margin-bottom:12px}
+.lane{position:relative;height:54px;border-bottom:4px dashed var(--line);margin-bottom:6px}
+.car{position:absolute;bottom:0;font-size:2.4rem;display:inline-block;transform:scaleX(-1);transition:left .6s}
+.lane i{position:absolute;right:0;bottom:2px;font-style:normal;font-size:2rem}
+.score{font-size:4rem}
+@media (prefers-reduced-motion:reduce){.car{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const app=document.getElementById('app');
+let stars=0;
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.speak(u)}catch(e){}}
+const bar=(t,r='')=>`<div class="top"><button class="back" onclick="home()" aria-label="Retour">←</button><b>${t}</b><span>${r}</span></div>`;
+
+const ANIMALS=[
+{e:'🦁',n:'Lion',f:'Le lion vit dans la savane. Le mâle a une grande crinière.'},
+{e:'🐘',n:'Éléphant',f:'L’éléphant est le plus grand animal terrestre. Sa trompe lui sert de main.'},
+{e:'🦒',n:'Girafe',f:'La girafe a un cou très long pour manger les feuilles des arbres.'},
+{e:'🐧',n:'Pingouin',f:'Le pingouin ne vole pas, mais il nage très bien.'},
+{e:'🐬',n:'Dauphin',f:'Le dauphin est un mammifère marin très intelligent.'},
+{e:'🦉',n:'Hibou',f:'Le hibou voit très bien la nuit.'},
+{e:'🐢',n:'Tortue',f:'La tortue porte sa maison sur son dos et peut vivre très longtemps.'},
+{e:'🐪',n:'Dromadaire',f:'Le dromadaire traverse le désert. Sa bosse stocke de la graisse.'},
+{e:'🦊',n:'Renard',f:'Le renard est malin et chasse surtout le soir.'},
+{e:'🐝',n:'Abeille',f:'L’abeille fabrique le miel et aide les fleurs à se reproduire.'}];
+const WORDS=[
+{e:'🍎',n:'Pomme',f:'Une pomme est un fruit.'},{e:'🏠',n:'Maison',f:'Une maison, c’est là où on habite.'},
+{e:'📚',n:'Livres',f:'On lit des livres pour apprendre.'},{e:'🚲',n:'Vélo',f:'Un vélo a deux roues.'},
+{e:'🌙',n:'Lune',f:'La lune brille la nuit.'},{e:'⚽',n:'Ballon',f:'On joue au football avec un ballon.'},
+{e:'🍞',n:'Pain',f:'Le pain est fait avec de la farine.'},{e:'🌳',n:'Arbre',f:'Un arbre a des racines, un tronc et des feuilles.'},
+{e:'✏️',n:'Crayon',f:'Un crayon sert à écrire et à dessiner.'},{e:'☀️',n:'Soleil',f:'Le soleil nous donne la lumière et la chaleur.'},
+{e:'🚪',n:'Porte',f:'On ouvre une porte pour entrer.'},{e:'🎒',n:'Cartable',f:'Le cartable contient les affaires de l’école.'}];
+const LETTERS=[['A','Avion','✈️'],['B','Ballon','🎈'],['C','Chat','🐱'],['D','Dauphin','🐬'],['E','Étoile','⭐'],['F','Fleur','🌸'],['G','Gâteau','🍰'],['H','Hibou','🦉'],['I','Île','🏝️'],['J','Jus','🧃'],['K','Koala','🐨'],['L','Lune','🌙'],['M','Maison','🏠'],['N','Nuage','☁️'],['O','Orange','🍊'],['P','Poisson','🐟'],['Q','Quiche','🥧'],['R','Robot','🤖'],['S','Soleil','☀️'],['T','Train','🚂'],['U','Usine','🏭'],['V','Vélo','🚲'],['W','Wagon','🚃'],['X','Xylophone','🎼'],['Y','Yoyo','🪀'],['Z','Zèbre','🦓']]
+.map(([t,n,e])=>({t,n,e,f:`${t} comme ${n}`}));
+const FAMOUS=[
+{e:'🔬',n:'Marie Curie',f:'Elle a étudié la radioactivité et gagné deux prix Nobel.'},
+{e:'🧠',n:'Albert Einstein',f:'Il a imaginé la théorie de la relativité.'},
+{e:'🧭',n:'Ibn Battuta',f:'Cet explorateur né à Tanger a voyagé pendant presque trente ans.'},
+{e:'🎨',n:'Léonard de Vinci',f:'Il a peint la Joconde et dessiné des machines volantes.'},
+{e:'🕊️',n:'Nelson Mandela',f:'Il a lutté contre l’injustice et est devenu président de l’Afrique du Sud.'},
+{e:'📖',n:'Malala Yousafzai',f:'Elle se bat pour que toutes les filles puissent aller à l’école.'},
+{e:'🏛️',n:'Fatima al-Fihri',f:'Elle a fondé à Fès l’université Al Quaraouiyine, l’une des plus anciennes du monde.'},
+{e:'💡',n:'Thomas Edison',f:'Il a perfectionné l’ampoule électrique.'}];
+const VALUES=[
+{big:'🍪',q:'Tu as 4 biscuits et ton ami n’en a pas. Que fais-tu ?',o:['Je les mange tous','Je partage avec lui','Je les cache','Je pars'],a:1,w:'Partager rend tout le monde heureux.'},
+{big:'📏',q:'Tu as cassé la règle d’un camarade. Que fais-tu ?',o:['Je dis la vérité et je m’excuse','Je dis que ce n’est pas moi','Je la jette','Je ne dis rien'],a:0,w:'L’honnêteté, c’est dire la vérité, même quand c’est difficile.'},
+{big:'👵',q:'Une personne âgée porte des sacs lourds. Que fais-tu ?',o:['Je regarde mon téléphone','Je lui propose de l’aide','Je me moque','Je cours'],a:1,w:'Aider les autres, c’est de la gentillesse.'},
+{big:'😢',q:'Un enfant pleure seul dans la cour. Que fais-tu ?',o:['Je l’ignore','Je rigole','Je viens lui parler','Je lui prends sa place'],a:2,w:'L’empathie, c’est comprendre ce que ressent l’autre.'},
+{big:'💰',q:'Tu trouves un porte-monnaie par terre. Que fais-tu ?',o:['Je le garde','Je le donne à un adulte pour retrouver le propriétaire','Je le jette','Je l’échange'],a:1,w:'Respecter les affaires des autres, c’est de l’honnêteté.'},
+{big:'🗣️',q:'Ton ami n’est pas d’accord avec toi. Que fais-tu ?',o:['Je crie','Je l’écoute avec respect','Je boude','Je pars'],a:1,w:'Le respect, c’est écouter même quand on pense autrement.'},
+{big:'🧹',q:'La classe est en désordre après l’atelier. Que fais-tu ?',o:['Je laisse les autres ranger','Je range avec les autres','Je cache le désordre','Je sors'],a:1,w:'La responsabilité, c’est prendre sa part du travail.'}];
+
+function mathItem(L){
+ const max=[10,100,1000][L],op=['+','−','×'][rnd(3)];let a,b,r;
+ if(op=='+'){a=rnd(max+1);b=rnd(max-a+1);r=a+b}
+ else if(op=='−'){a=rnd(max+1);b=rnd(a+1);r=a-b}
+ else{a=2+rnd(L?9:4);b=L==2?1+rnd(100):1+(L?rnd(10):rnd(2));r=a*b}
+ const s=new Set([r]);
+ while(s.size<4){const v=r+(rnd(2)?1:-1)*(1+rnd(Math.max(3,Math.ceil(max/10))));if(v>=0)s.add(v)}
+ const o=shuf([...s]);
+ return {big:'🧮',q:`${a} ${op} ${b} = ?`,o:o.map(String),a:o.indexOf(r)};
+}
+function mk(list,{big=x=>x.e,q='Comment s’appelle ceci ?',key=x=>x.n}={}){
+ return ()=>{const x=list[rnd(list.length)],k=key(x);
+  const others=shuf([...new Set(list.map(key))].filter(v=>v!==k)).slice(0,3);
+  const o=shuf([k,...others]);
+  return {big:big(x),q:typeof q=='function'?q(x):q,o,a:o.indexOf(k),say:x.n,w:x.f}};
+}
+
+function quiz({title,next,total=8,hook,track}){
+ let n=0,ok=0;
+ const end=(msg)=>{
+  app.innerHTML=`${bar(title)}<div class="card"><div class="score">${ok>=total*.7||msg&&msg[0]=='T'?'🏆':'👏'}</div><p class="q">${msg||`Bravo ! ${ok} bonnes réponses sur ${total}`}</p><button class="big-btn" id="again">Rejouer 🔁</button></div>`;
+  document.getElementById('again').onclick=()=>quiz({title,next,total,hook,track});
+ };
+ const show=()=>{
+  if(n>=total)return end();
+  const it=next();n++;
+  app.innerHTML=`${bar(title,total==Infinity?'':n+'/'+total)}${track?track():''}<div class="card"><div class="big">${it.big||''}</div><p class="q">${it.q}</p>${it.say?'<button class="snd" id="snd">🔊 Écouter</button>':''}<div class="opts"></div><div class="why" aria-live="polite"></div></div>`;
+  if(it.say)document.getElementById('snd').onclick=()=>say(it.say);
+  const box=app.querySelector('.opts'),why=app.querySelector('.why');
+  it.o.forEach((t,i)=>{
+   const b=document.createElement('button');b.className='opt';b.textContent=t;
+   b.onclick=()=>{
+    const good=i==it.a;
+    box.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j==it.a)x.classList.add('good')});
+    if(!good)b.classList.add('bad');
+    if(good){ok++;stars++}
+    why.textContent=good?('Bravo ! '+(it.w&&it.big!='🧮'?it.w:'')):('Pas tout à fait. '+(it.w&&it.big!='🧮'?it.w:''));
+    const msg=hook&&hook(good);
+    setTimeout(()=>msg?end(msg):show(),it.w&&it.big!='🧮'?2200:1000);
+   };
+   box.appendChild(b);
+  });
+ };
+ show();
+}
+
+function levels(title,go){
+ app.innerHTML=`${bar(title)}<p class="q" style="text-align:center">Choisis ton niveau</p><div class="opts" style="grid-template-columns:1fr">${['Facile : 0 à 10','Moyen : 0 à 100','Expert : 0 à 1000'].map((t,i)=>`<button class="big-btn lv" style="margin:0;background:${['#7bd88f','#ffc93c','#ff8a5c'][i]}">${t}</button>`).join('')}</div>`;
+ app.querySelectorAll('.lv').forEach((b,i)=>b.onclick=()=>go(i));
+}
+function maths(){levels('Maths',L=>quiz({title:'Maths',next:()=>mathItem(L)}))}
+function race(){levels('Course',L=>{
+ let p=0,r=0;
+ quiz({title:'Course',total:Infinity,next:()=>mathItem(L),
+  track:()=>`<div class="track"><div class="lane"><span class="car" style="left:${p*.82}%">🏎️</span><i>🏁</i></div><div class="lane"><span class="car" style="left:${r*.82}%">🚙</span><i>🏁</i></div></div>`,
+  hook:g=>{g?p+=20:r+=25;if(p>=100)return 'Tu as gagné la course ! 🏆';if(r>=100)return 'Le rival a gagné. Réessaie, tu peux le battre !'}});
+})}
+
+function cards(title,list,opts){
+ app.innerHTML=`${bar(title)}<div class="grid2">${list.map((x,i)=>`<button class="tile2" data-i="${i}"><b>${x.t||x.e}</b><small>${x.t?x.e+' '+x.n:x.n}</small></button>`).join('')}</div><div class="info" id="info" aria-live="polite">Touche une carte pour l’écouter.</div><button class="play" id="play">🎮 Jouer au quiz</button>`;
+ app.querySelectorAll('.tile2').forEach(b=>b.onclick=()=>{const x=list[b.dataset.i];
+  document.getElementById('info').textContent=`${x.e} ${x.n} : ${x.f}`;say(x.t?x.f:`${x.n}. ${x.f}`)});
+ document.getElementById('play').onclick=()=>quiz({title,next:mk(list,opts)});
+}
+function values(){quiz({title:'Valeurs',total:VALUES.length,next:(()=>{let s=shuf(VALUES),i=0;return()=>s[i++]})()})}
+
+const MODULES=[
+['🧮','Maths','#ffc93c',maths],['🏎️','Course','#ff8a5c',race],['🔤','Lettres','#4cc9f0',()=>cards('Lettres',LETTERS,{key:x=>x.t,q:'Par quelle lettre commence ce mot ?'})],
+['🦁','Animaux','#7bd88f',()=>cards('Animaux',ANIMALS)],['📖','Vocabulaire','#c8a2ff',()=>cards('Vocabulaire',WORDS)],['🤝','Valeurs','#ff9ec4',values],
+['🌟','Célèbres','#9be3d0',()=>cards('Célèbres',FAMOUS,{q:x=>x.f+' Qui est-ce ?',big:x=>x.e})]];
+function home(){
+ try{speechSynthesis.cancel()}catch(e){}
+ app.innerHTML=`<div class="head"><h1>Petit Génie</h1><span class="badge">⭐ ${stars}</span></div><p class="hello">Joue, apprends et gagne des étoiles !</p><div class="grid">${MODULES.map((m,i)=>`<button class="tile" style="--c:${m[2]}" data-i="${i}"><span>${m[0]}</span>${m[1]}</button>`).join('')}</div>`;
+ app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>MODULES[b.dataset.i][3]());
+}
+home();
+</script>
+</body>
+</html>

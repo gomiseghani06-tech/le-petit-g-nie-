@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Abdou — Le Petit Génie",
+  "short_name": "Petit Génie",
+  "description": "Apprendre et jouer avec Abdou, en ligne comme hors ligne.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff6df",
+  "theme_color": "#4c83eb",
+  "icons": [
+    {
+      "src": "./petit-genie-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./petit-genie-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

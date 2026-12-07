@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Petit Génie</title>
+<meta name="claude:search" content="Application éducative en français pour enfants de 6 à 12 ans. On y fait des maths de 0 à 1000, on apprend l’alphabet, les animaux, le vocabulaire, des valeurs humaines et des personnages célèbres, et on joue à une course de voitures où il faut bien répondre pour avancer. Couleurs vives, gros boutons, étoiles à gagner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4c83eb">
+<link rel="icon" href="./petit-genie.ico" sizes="any">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+@font-face{font-family:"Readex Pro";src:url("./ReadexPro-variable.ttf") format("truetype");font-style:normal;font-weight:300 800;font-display:swap}
+:root{--bg:#fff6df;--ink:#26264a;--card:#fff;--line:#26264a;--ok:#2fb36d;--no:#e5484d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b33;--ink:#fff4d6;--card:#2b2a52;--line:#fff4d6}}
+:root[data-theme="dark"]{--bg:#1c1b33;--ink:#fff4d6;--card:#2b2a52;--line:#fff4d6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 5%,rgba(76,201,240,.2),transparent 16rem),radial-gradient(circle at 94% 28%,rgba(200,162,255,.2),transparent 18rem),var(--bg);color:var(--ink);font-family:"Readex Pro","Trebuchet MS",system-ui,sans-serif;font-size:18px}
+#app{max-width:720px;margin:0 auto;padding:14px;animation:page-in .3s ease-out}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid #4cc9f0;outline-offset:2px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;padding:14px 16px;background:linear-gradient(115deg,#d9f5ff,#eee4ff);border:2px solid rgba(38,38,74,.18);border-radius:22px;box-shadow:0 8px 24px rgba(38,38,74,.1)}
+.brand-lockup,.brand-mini{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:2px solid rgba(38,38,74,.15);border-radius:16px;background:linear-gradient(145deg,#fff,#eaf5ff);color:#3956a5;font-size:1.5rem;font-weight:800;box-shadow:0 3px 8px rgba(38,38,74,.1)}
+.brand-copy{display:grid;gap:1px;line-height:1.15}
+.brand-name{font-size:.85rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3956a5}
+.head h1{margin:0;font-size:1.7rem;font-weight:800}
+.badge{background:#ffc93c;color:#26264a;border-radius:99px;padding:4px 14px;font-weight:800;border:3px solid var(--line);box-shadow:0 3px 0 rgba(38,38,74,.25)}
+.hello{margin:0 0 16px;padding:10px 14px;background:var(--card);border:2px solid var(--line);border-radius:16px;opacity:.95}
+.sync-status{display:flex;align-items:center;gap:8px;margin:-4px 2px 12px;color:#526176;font-size:.86rem;font-weight:700}
+.sync-status:before{content:"";flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#21a675}
+.sync-status.offline:before{background:#e5a528}
+.sync-status button{margin-left:auto;border:1px solid currentColor;border-radius:99px;background:var(--card);padding:3px 9px;font-size:.82rem;font-weight:800}
+.featured{margin:0 0 14px;padding:14px 16px;border:2px solid rgba(38,38,74,.15);border-radius:18px;background:linear-gradient(120deg,#fff,#fff9e6);box-shadow:0 5px 16px rgba(38,38,74,.08)}
+.featured-label{display:block;color:#3956a5;font-size:.82rem;font-weight:800}
+.featured h2{margin:3px 0;font-size:1.2rem}
+.featured p{margin:0 0 8px;line-height:1.5}
+.source-link{display:inline-block;color:#31518a;font-size:.82rem;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.info-source{display:block;margin-top:8px;color:#31518a;font-size:.85rem;font-weight:800}
+.articulation-help{margin:12px 0;padding:12px;border-radius:16px;background:#eef8ff;font-size:.95rem;font-weight:700;line-height:1.45}
+.syllable-display{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.syllable-button{min-width:54px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:#fff0a8;color:#26264a;font-size:1.35rem;font-weight:800}
+.pronunciation-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:9px;margin-top:12px}
+.pronunciation-choice{min-height:74px;padding:8px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:800}
+.pronunciation-choice[aria-pressed="true"]{background:#d9f5ff;box-shadow:0 3px 0 var(--line)}
+.pronunciation-choice b,.pronunciation-choice span{display:block}
+.pronunciation-choice b{font-size:1.35rem}
+.pronunciation-choice span{font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{background:var(--c);color:#26264a;border:3px solid var(--line);border-radius:22px;padding:14px 8px;min-height:128px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:1.15rem;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.tile span{font-size:2.6rem;line-height:1}
+.tile:hover{transform:translateY(-3px);filter:saturate(1.08);box-shadow:0 8px 0 var(--line)}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.app-brand{display:flex;align-items:center;gap:10px;margin:2px 2px 12px;padding-bottom:10px;border-bottom:1px solid rgba(38,38,74,.16)}
+.brand-mini .brand-mark{width:38px;height:38px;flex-basis:38px;border-radius:13px;font-size:1.2rem}
+.brand-mini .brand-copy{gap:0}
+.brand-mini .brand-name{font-size:.8rem}
+.brand-mini small{font-size:.72rem;font-weight:700;opacity:.72}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:1.3rem}
+.top span{margin-left:auto;font-weight:700}
+.back{border:3px solid var(--line);background:var(--card);border-radius:14px;width:48px;height:48px;font-size:1.4rem}
+.card{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px;text-align:center;box-shadow:0 5px 0 rgba(38,38,74,.15)}
+.big{font-size:5rem;line-height:1.1;min-height:1em}
+.q{font-size:1.35rem;font-weight:700;margin:6px 0 14px}
+.snd{background:#4cc9f0;color:#26264a;border:3px solid var(--line);border-radius:99px;padding:4px 16px;margin-bottom:10px;font-weight:700}
+.teacher-panel{display:flex;align-items:center;gap:14px;margin:12px 0;padding:13px;border:2px solid rgba(38,38,74,.16);border-radius:20px;background:linear-gradient(120deg,#f0fbff,#fff)}
+.teacher-avatar{display:grid;place-items:center;flex:0 0 78px;width:78px;height:78px;overflow:hidden;border:3px solid #fff;border-radius:50%;background:#c8a2ff;box-shadow:0 3px 10px rgba(38,38,74,.14)}
+.teacher-avatar svg{display:block;width:100%;height:100%}
+.teacher-copy{min-width:0}
+.teacher-label{display:block;margin-bottom:2px;color:#3956a5;font-size:.82rem;font-weight:800}
+.teacher-message{margin:0;font-size:1rem;font-weight:700;line-height:1.45}
+.teacher-speak{margin-top:7px;padding:5px 11px;border:2px solid rgba(38,38,74,.18);border-radius:99px;background:#d9f5ff;font-size:.88rem;font-weight:800}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:64px;border:3px solid var(--line);border-radius:18px;background:var(--card);font-weight:800;font-size:1.25rem;padding:8px}
+.opt.good{background:var(--ok);color:#fff}.opt.bad{background:var(--no);color:#fff}
+.why{min-height:1.5em;margin-top:12px;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.tile2{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;min-height:92px;justify-content:center}
+.tile2 b{font-size:2.2rem;line-height:1.1}.tile2 small{font-weight:700;font-size:.95rem}
+.tile2.arabic-card{direction:rtl;font-family:"Readex Pro","Segoe UI",Tahoma,system-ui,sans-serif}
+.tile2.arabic-card b{font-size:2rem}
+.info{margin:14px 0;padding:14px;background:#ffc93c;color:#26264a;border:3px solid var(--line);border-radius:18px;font-weight:700;min-height:70px}
+.play,.big-btn{display:block;width:100%;min-height:60px;border:3px solid var(--line);border-radius:18px;background:#7bd88f;color:#26264a;font-weight:800;font-size:1.3rem;box-shadow:0 5px 0 var(--line);margin-top:10px}
+.track{margin-bottom:12px}
+.lane{position:relative;height:54px;border-bottom:4px dashed var(--line);margin-bottom:6px}
+.car{position:absolute;bottom:0;font-size:2.4rem;display:inline-block;transform:scaleX(-1);transition:left .6s}
+.lane i{position:absolute;right:0;bottom:2px;font-style:normal;font-size:2rem}
+.score{font-size:4rem}
+.memory-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.memory-stats span{padding:5px 12px;border:2px solid var(--line);border-radius:99px;background:var(--card);font-weight:800}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.memory-card{aspect-ratio:1;min-width:0;border:3px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#8fe3ff,#4cc9f0);box-shadow:0 4px 0 var(--line);font-size:clamp(1.6rem,8vw,3rem);font-weight:800;transition:transform .16s ease,background .16s ease}
+.memory-card:hover:not(:disabled){transform:translateY(-2px)}
+.memory-card.revealed{background:#fff;color:#26264a}
+.memory-card.matched{background:#7bd88f;color:#26264a;animation:pair-pop .24s ease-out}
+@keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pair-pop{50%{transform:scale(1.08)}}
+@media(max-width:420px){#app{padding:10px}.head h1{font-size:1.7rem}.memory-grid{gap:7px}.memory-card{border-radius:14px}}
+@media(max-width:420px){.teacher-panel{gap:10px;padding:10px}.teacher-avatar{flex-basis:64px;width:64px;height:64px}.teacher-message{font-size:.92rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const app=document.getElementById('app');
+let stars=0;
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+function saySequence(parts,lang='en-US',rate=1,pause=650){
+ if(!parts.length)return false;
+ try{
+  speechSynthesis.cancel();
+  const speakPart=index=>{
+   const utterance=new SpeechSynthesisUtterance(parts[index]);utterance.lang=lang;utterance.rate=rate;
+   utterance.onend=()=>{if(index+1<parts.length)window.setTimeout(()=>speakPart(index+1),pause)};
+   speechSynthesis.speak(utterance);
+  };
+  speakPart(0);return true;
+ }catch(error){
+  console.warn('Lecture audio indisponible :',error);
+  const status=document.getElementById('speechStatus');if(status)status.textContent='La lecture audio n’est pas disponible sur ce navigateur.';
+  return false;
+ }
+}
+function say(t,lang='fr-FR',rate=1){
+ const status=document.getElementById('speechStatus');
+ try{
+  const u=new SpeechSynthesisUtterance(t);
+  if(lang.toLowerCase().startsWith('ar')){
+   const voices=speechSynthesis.getVoices().filter(voice=>/^ar(?:-|$)/i.test(voice.lang));
+   const voice=voices.find(item=>/^ar-ma$/i.test(item.lang)&&item.localService)
+    ||voices.find(item=>/^ar-sa$/i.test(item.lang)&&item.localService)
+    ||voices.find(item=>item.localService)
+    ||voices.find(item=>/^ar-ma$/i.test(item.lang))
+    ||voices.find(item=>/^ar-sa$/i.test(item.lang))
+    ||voices[0];
+   if(!voice){
+    speechSynthesis.cancel();
+    if(status)status.textContent='Aucune voix arabe compatible n’est installée. Ajoute une voix arabe dans les paramètres vocaux de l’appareil.';
+    console.warn('Aucune voix arabe n’est disponible pour la synthèse vocale.');
+    return false;
+   }
+   u.voice=voice;u.lang=voice.lang;
+   if(status)status.textContent=`Prononciation arabe avec la voix ${voice.lang}.`;
+  }else u.lang=lang;
+  u.rate=rate;speechSynthesis.cancel();speechSynthesis.speak(u);return true;
+ }catch(error){
+  console.warn('Lecture audio indisponible :',error);
+  if(status)status.textContent='La lecture audio n’est pas disponible sur ce navigateur.';
+  return false;
+ }
+}
+const TEACHER_AVATAR=`<svg viewBox="0 0 96 96" role="img" aria-label="Professeur Abdou"><path d="M10 96c2-20 15-30 38-30s36 10 38 30" fill="#2879c7"/><path d="M36 67l12 12 12-12 8 29H28z" fill="#fff"/><path d="M29 40c0-20 9-30 22-30 17 0 25 13 22 33l-4 18c-2 10-10 17-21 17-12 0-20-8-22-20z" fill="#ffd0a5"/><path d="M27 42c-3-21 7-35 22-35 15 0 26 10 26 31-4-7-8-13-14-17-7 8-18 12-34 12z" fill="#3c2b54"/><path d="M27 42c-6-2-8 3-6 10 1 5 4 8 8 7m45-17c6-2 8 3 6 10-1 5-4 8-8 7" fill="#ffd0a5" stroke="#3c2b54" stroke-width="2"/><circle cx="40" cy="47" r="2.5" fill="#26264a"/><circle cx="61" cy="47" r="2.5" fill="#26264a"/><path d="M42 59c4 5 12 5 17 0" fill="none" stroke="#b94d58" stroke-width="3" stroke-linecap="round"/><path d="M42 68l6 8 7-8" fill="none" stroke="#2879c7" stroke-width="3"/> <circle cx="70" cy="81" r="9" fill="#ffc93c" stroke="#26264a" stroke-width="2"/><path d="M70 75v8m-3-5h6" stroke="#26264a" stroke-width="2" stroke-linecap="round"/></svg>`;
+const bar=(t,r='')=>`<div class="app-brand"><div class="brand-mini"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-copy"><b class="brand-name">Abdou</b><small>Le Petit Génie</small></span></div></div><div class="top"><button class="back" onclick="home()" aria-label="Retour">←</button><b>${t}</b><span>${r}</span></div>`;
+
+const ANIMALS=[
+{e:'🦁',n:'Lion',f:'Le lion vit dans la savane. Le mâle a une grande crinière.',source:'Smithsonian National Zoo',sourceUrl:'https://nationalzoo.si.edu/animals/lion'},
+{e:'🐘',n:'Éléphant',f:'L’éléphant est le plus grand animal terrestre. Sa trompe lui sert de main.',source:'Encyclopaedia Britannica',sourceUrl:'https://www.britannica.com/animal/elephant'},
+{e:'🦒',n:'Girafe',f:'La girafe a un cou très long pour manger les feuilles des arbres.',source:'Encyclopaedia Britannica',sourceUrl:'https://www.britannica.com/animal/giraffe'},
+{e:'🐧',n:'Manchot',f:'Le manchot ne vole pas, mais il nage très bien.',source:'British Antarctic Survey',sourceUrl:'https://www.bas.ac.uk/about/antarctica/wildlife/penguins/'},
+{e:'🐬',n:'Dauphin',f:'Le dauphin est un mammifère marin très intelligent.',source:'NOAA Ocean Service',sourceUrl:'https://oceanservice.noaa.gov/facts/dolphin.html'},
+{e:'🦉',n:'Hibou',f:'Le hibou voit très bien la nuit.',source:'Cornell Lab of Ornithology',sourceUrl:'https://www.allaboutbirds.org/guide/Great_Horned_Owl/overview'},
+{e:'🐢',n:'Tortue',f:'La tortue porte sa maison sur son dos et peut vivre très longtemps.',source:'San Diego Zoo Wildlife Alliance',sourceUrl:'https://animals.sandiegozoo.org/animals/tortoise'},
+{e:'🐪',n:'Dromadaire',f:'Le dromadaire traverse le désert. Sa bosse stocke de la graisse.',source:'Encyclopaedia Britannica',sourceUrl:'https://www.britannica.com/animal/camel'},
+{e:'🦊',n:'Renard',f:'Le renard est malin et chasse surtout le soir.',source:'Smithsonian National Zoo',sourceUrl:'https://nationalzoo.si.edu/animals/red-fox'},
+{e:'🐝',n:'Abeille',f:'L’abeille fabrique le miel et aide les fleurs à se reproduire.',source:'Encyclopaedia Britannica',sourceUrl:'https://www.britannica.com/animal/honeybee'}];
+const WORDS=[
+{e:'🍎',n:'Pomme',f:'Une pomme est un fruit.'},{e:'🏠',n:'Maison',f:'Une maison, c’est là où on habite.'},
+{e:'📚',n:'Livres',f:'On lit des livres pour apprendre.'},{e:'🚲',n:'Vélo',f:'Un vélo a deux roues.'},
+{e:'🌙',n:'Lune',f:'La lune brille la nuit.'},{e:'⚽',n:'Ballon',f:'On joue au football avec un ballon.'},
+{e:'🍞',n:'Pain',f:'Le pain est fait avec de la farine.'},{e:'🌳',n:'Arbre',f:'Un arbre a des racines, un tronc et des feuilles.'},
+{e:'✏️',n:'Crayon',f:'Un crayon sert à écrire et à dessiner.'},{e:'☀️',n:'Soleil',f:'Le soleil nous donne la lumière et la chaleur.'},
+{e:'🚪',n:'Porte',f:'On ouvre une porte pour entrer.'},{e:'🎒',n:'Cartable',f:'Le cartable contient les affaires de l’école.'}];
+const LETTERS=[['A','Avion','✈️'],['B','Ballon','🎈'],['C','Chat','🐱'],['D','Dauphin','🐬'],['E','Étoile','⭐'],['F','Fleur','🌸'],['G','Gâteau','🍰'],['H','Hibou','🦉'],['I','Île','🏝️'],['J','Jus','🧃'],['K','Koala','🐨'],['L','Lune','🌙'],['M','Maison','🏠'],['N','Nuage','☁️'],['O','Orange','🍊'],['P','Poisson','🐟'],['Q','Quiche','🥧'],['R','Robot','🤖'],['S','Soleil','☀️'],['T','Train','🚂'],['U','Usine','🏭'],['V','Vélo','🚲'],['W','Wagon','🚃'],['X','Xylophone','🎼'],['Y','Yoyo','🪀'],['Z','Zèbre','🦓']]
+.map(([t,n,e])=>({t,n,e,f:`${t} comme ${n}`}));
+const ARTICULATION_WORDS=[
+ {letter:'A',word:'ami',syllables:['a','mi']},{letter:'B',word:'banane',syllables:['ba','na','ne']},
+ {letter:'C',word:'cadeau',syllables:['ca','deau']},{letter:'D',word:'dodo',syllables:['do','do']},
+ {letter:'É',word:'école',syllables:['é','cole']},{letter:'F',word:'famille',syllables:['fa','mille']},
+ {letter:'L',word:'lapin',syllables:['la','pin']},{letter:'M',word:'maman',syllables:['ma','man']},
+ {letter:'P',word:'papa',syllables:['pa','pa']},{letter:'S',word:'salade',syllables:['sa','la','de']},
+ {letter:'T',word:'tomate',syllables:['to','ma','te']},{letter:'V',word:'vélo',syllables:['vé','lo']}
+];
+const ENGLISH_LETTERS=[
+['A','Apple','🍎','pomme'],['B','Ball','⚽','ballon'],['C','Cat','🐱','chat'],['D','Dog','🐶','chien'],['E','Elephant','🐘','éléphant'],['F','Fish','🐟','poisson'],['G','Giraffe','🦒','girafe'],['H','House','🏠','maison'],['I','Ice cream','🍦','glace'],['J','Juice','🧃','jus'],['K','Kite','🪁','cerf-volant'],['L','Lion','🦁','lion'],['M','Moon','🌙','lune'],['N','Nest','🪺','nid'],['O','Orange','🍊','orange'],['P','Pen','🖊️','stylo'],['Q','Queen','👑','reine'],['R','Robot','🤖','robot'],['S','Sun','☀️','soleil'],['T','Train','🚂','train'],['U','Umbrella','☂️','parapluie'],['V','Van','🚐','camionnette'],['W','Whale','🐳','baleine'],['X','Xylophone','🎼','xylophone'],['Y','Yo-yo','🪀','yo-yo'],['Z','Zebra','🦓','zèbre']
+].map(([t,n,e,translation])=>({t,n:`${n} — ${translation}`,e,f:`${t} as in ${n}`,say:`${t}. ${n}.`,sayParts:[t,n],lang:'en-US'}));
+const ARABIC_LETTERS=[
+['ا','أَسَد','🦁','lion','أَلِف'],['ب','بَطَّة','🦆','canard','بَاء'],['ت','تُفَّاحَة','🍎','pomme','تَاء'],['ث','ثَعْلَب','🦊','renard','ثَاء'],['ج','جَمَل','🐪','chameau','جِيم'],['ح','حُوت','🐳','baleine','حَاء'],['خ','خَرُوف','🐑','mouton','خَاء'],['د','دُبّ','🐻','ours','دَال'],['ذ','ذُرَّة','🌽','maïs','ذَال'],['ر','رُمَّان','🍎','grenade','رَاء'],['ز','زَهْرَة','🌸','fleur','زَاي'],['س','سَمَكَة','🐟','poisson','سِين'],['ش','شَمْس','☀️','soleil','شِين'],['ص','صَقْر','🦅','faucon','صَاد'],['ض','ضِفْدَع','🐸','grenouille','ضَاد'],['ط','طَائِر','🐦','oiseau','طَاء'],['ظ','ظَرْف','✉️','enveloppe','ظَاء'],['ع','عَيْن','👁️','œil','عَيْن'],['غ','غَزَال','🦌','gazelle','غَيْن'],['ف','فِيل','🐘','éléphant','فَاء'],['ق','قَمَر','🌙','lune','قَاف'],['ك','كِتَاب','📘','livre','كَاف'],['ل','لَيْمُون','🍋','citron','لَام'],['م','مَوْز','🍌','banane','مِيم'],['ن','نَجْمَة','⭐','étoile','نُون'],['ه','هِلال','🌙','croissant de lune','هَاء'],['و','وَرْدَة','🌹','rose','وَاو'],['ي','يَد','✋','main','يَاء']
+].map(([t,n,e,translation,letterName])=>({t,n:`${n} — ${translation}`,e,f:`${t} مثل ${n}`,say:`${letterName}، ${n}`,lang:'ar-MA'}));
+const FAMOUS=[
+{e:'🔬',n:'Marie Curie',f:'Elle a étudié la radioactivité et gagné deux prix Nobel.',source:'Nobel Prize',sourceUrl:'https://www.nobelprize.org/prizes/physics/1903/summary/'},
+{e:'🧠',n:'Albert Einstein',f:'Il a imaginé la théorie de la relativité.',source:'Nobel Prize',sourceUrl:'https://www.nobelprize.org/prizes/physics/1921/summary/'},
+{e:'🧭',n:'Ibn Battuta',f:'Cet explorateur né à Tanger a voyagé pendant presque trente ans.',source:'Encyclopaedia Britannica',sourceUrl:'https://www.britannica.com/biography/Ibn-Battuta'},
+{e:'🎨',n:'Léonard de Vinci',f:'Il a peint la Joconde et dessiné des machines volantes.',source:'Encyclopaedia Britannica',sourceUrl:'https://www.britannica.com/biography/Leonardo-da-Vinci'},
+{e:'🕊️',n:'Nelson Mandela',f:'Il a lutté contre l’injustice et est devenu président de l’Afrique du Sud.',source:'Nobel Prize',sourceUrl:'https://www.nobelprize.org/prizes/peace/1993/summary/'},
+{e:'📖',n:'Malala Yousafzai',f:'Elle se bat pour que toutes les filles puissent aller à l’école.',source:'Nobel Prize',sourceUrl:'https://www.nobelprize.org/prizes/peace/2014/summary/'},
+{e:'🏛️',n:'Fatima al-Fihri',f:'Elle a fondé à Fès l’université Al Quaraouiyine, l’une des plus anciennes du monde.',source:'Encyclopaedia Britannica',sourceUrl:'https://www.britannica.com/biography/Fatima-al-Fihri'},
+{e:'💡',n:'Thomas Edison',f:'Il a perfectionné l’ampoule électrique.',source:'Smithsonian Institution',sourceUrl:'https://www.si.edu/spotlight/edison'}];
+const VALUES=[
+{big:'🍪',q:'Tu as 4 biscuits et ton ami n’en a pas. Que fais-tu ?',o:['Je les mange tous','Je partage avec lui','Je les cache','Je pars'],a:1,w:'Partager rend tout le monde heureux.'},
+{big:'📏',q:'Tu as cassé la règle d’un camarade. Que fais-tu ?',o:['Je dis la vérité et je m’excuse','Je dis que ce n’est pas moi','Je la jette','Je ne dis rien'],a:0,w:'L’honnêteté, c’est dire la vérité, même quand c’est difficile.'},
+{big:'👵',q:'Une personne âgée porte des sacs lourds. Que fais-tu ?',o:['Je regarde mon téléphone','Je lui propose de l’aide','Je me moque','Je cours'],a:1,w:'Aider les autres, c’est de la gentillesse.'},
+{big:'😢',q:'Un enfant pleure seul dans la cour. Que fais-tu ?',o:['Je l’ignore','Je rigole','Je viens lui parler','Je lui prends sa place'],a:2,w:'L’empathie, c’est comprendre ce que ressent l’autre.'},
+{big:'💰',q:'Tu trouves un porte-monnaie par terre. Que fais-tu ?',o:['Je le garde','Je le donne à un adulte pour retrouver le propriétaire','Je le jette','Je l’échange'],a:1,w:'Respecter les affaires des autres, c’est de l’honnêteté.'},
+{big:'🗣️',q:'Ton ami n’est pas d’accord avec toi. Que fais-tu ?',o:['Je crie','Je l’écoute avec respect','Je boude','Je pars'],a:1,w:'Le respect, c’est écouter même quand on pense autrement.'},
+{big:'🧹',q:'La classe est en désordre après l’atelier. Que fais-tu ?',o:['Je laisse les autres ranger','Je range avec les autres','Je cache le désordre','Je sors'],a:1,w:'La responsabilité, c’est prendre sa part du travail.'}];
+
+function mathItem(L,op=['+','−','×','÷'][rnd(4)]){
+ const max=[10,100,1000][L];let a,b,r;
+ if(op=='+'){a=rnd(max+1);b=rnd(max-a+1);r=a+b}
+ else if(op=='−'){a=rnd(max+1);b=rnd(a+1);r=a-b}
+ else if(op=='×'){a=2+rnd(L?9:4);b=L==2?1+rnd(100):1+(L?rnd(10):rnd(2));r=a*b}
+ else{r=1+rnd([5,10,100][L]);b=2+rnd(L?9:1);a=r*b}
+ const s=new Set([r]);
+ for(let offset=1;s.size<4;offset++){if(r-offset>=0)s.add(r-offset);if(s.size<4)s.add(r+offset)}
+ const o=shuf([...s]);
+ const tip=op==='+'?`Pour additionner, pars de ${a} et ajoute ${b}.`:
+  op==='−'?`Pour soustraire, pars de ${a} et retire ${b}.`:
+  op==='÷'?`Pour diviser ${a} par ${b}, cherche combien de fois ${b} entre dans ${a}.`:
+  `Compte ${a} groupes de ${b} pour trouver le résultat.`;
+ return {big:'🧮',q:`${a} ${op} ${b} = ?`,o:o.map(String),a:o.indexOf(r),tip,w:tip};
+}
+function mk(list,{big=x=>x.e,q='Comment s’appelle ceci ?',key=x=>x.n}={}){
+ return ()=>{const x=list[rnd(list.length)],k=key(x);
+  const others=shuf([...new Set(list.map(key))].filter(v=>v!==k)).slice(0,3);
+  const o=shuf([k,...others]);
+  const tip=x.lang==='en-US'?'Listen to the word, then choose its first letter.':x.lang==='ar-MA'?'استمع إلى الكلمة، ثم اختر الحرف الأول منها.':x.f||'Lis la question puis choisis la réponse qui te semble juste.';
+  return {big:big(x),q:typeof q=='function'?q(x):q,o,a:o.indexOf(k),say:x.say||x.n,sayParts:x.sayParts,lang:x.lang,w:x.f,tip}};
+}
+
+function quiz({title,next,total=8,hook,track}){
+ let n=0,ok=0;
+ const end=(msg)=>{
+  app.innerHTML=`${bar(title)}<div class="card"><div class="score">${ok>=total*.7||msg&&msg[0]=='T'?'🏆':'👏'}</div><p class="q">${msg||`Bravo ! ${ok} bonnes réponses sur ${total}`}</p><button class="big-btn" id="again">Rejouer 🔁</button></div>`;
+  document.getElementById('again').onclick=()=>quiz({title,next,total,hook,track});
+ };
+ const show=()=>{
+  if(n>=total)return end();
+  const it=next();n++;
+  const guide=it.tip||(it.lang==='ar-MA'?'اِسْتَمِعْ إِلَى السُّؤَالِ ثُمَّ اخْتَرِ الإِجَابَةَ.':it.lang==='en-US'?'Listen to the question, then choose the answer.':'Lis la question puis choisis la réponse qui te semble juste.');
+  const guideLang=it.lang||'fr-FR';
+  app.innerHTML=`${bar(title,total==Infinity?'':n+'/'+total)}<aside class="teacher-panel"><div class="teacher-avatar">${TEACHER_AVATAR}</div><div class="teacher-copy"><span class="teacher-label">Le conseil du professeur</span><p class="teacher-message" lang="${guideLang}" dir="${guideLang==='ar-MA'?'rtl':'auto'}">${guide}</p><button class="teacher-speak" id="teacherSpeak" type="button">🔊 Écouter l’explication</button></div></aside>${track?track():''}<div class="card"><div class="big">${it.big||''}</div><p class="q" lang="${it.lang||'fr-FR'}" dir="${it.lang==='ar-MA'?'rtl':'auto'}">${it.q}</p>${it.say?'<button class="snd" id="snd">🔊 Écouter</button>':''}<div class="opts"></div><div class="why" aria-live="polite"></div></div>`;
+  document.getElementById('teacherSpeak').onclick=()=>say(guide,guideLang);
+  if(it.say)document.getElementById('snd').onclick=()=>it.sayParts?saySequence(it.sayParts,it.lang):say(it.say,it.lang);
+  const box=app.querySelector('.opts'),why=app.querySelector('.why');
+  it.o.forEach((t,i)=>{
+   const b=document.createElement('button');b.className='opt';b.textContent=t;
+   b.onclick=()=>{
+    const good=i==it.a;
+    box.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j==it.a)x.classList.add('good')});
+    if(!good)b.classList.add('bad');
+    if(good){ok++;stars++}
+    const teacherMessage=app.querySelector('.teacher-message');
+    teacherMessage.textContent=good
+     ?(it.lang==='ar-MA'?'أحسنت! إجابتك صحيحة.':it.lang==='en-US'?'Great! That is correct.':`Bravo ! ${it.w||'Continue comme ça.'}`)
+     :(it.lang==='ar-MA'?`الإجابة الصحيحة هي ${it.o[it.a]}. ${it.w||''}`:it.lang==='en-US'?`The correct answer is ${it.o[it.a]}. ${it.w||''}`:`La bonne réponse est ${it.o[it.a]}. ${it.w||''}`);
+    why.textContent=good?('Bravo ! '+(it.w&&it.big!='🧮'?it.w:'')):('Pas tout à fait. '+(it.w&&it.big!='🧮'?it.w:''));
+    const msg=hook&&hook(good);
+    setTimeout(()=>msg?end(msg):show(),it.w&&it.big!='🧮'?2200:1000);
+   };
+   box.appendChild(b);
+  });
+ };
+ show();
+}
+
+function levels(title,go){
+ app.innerHTML=`${bar(title)}<p class="q" style="text-align:center">Choisis ton niveau</p><div class="opts" style="grid-template-columns:1fr">${['Facile : 0 à 10','Moyen : 0 à 100','Expert : 0 à 1000'].map((t,i)=>`<button class="big-btn lv" style="margin:0;background:${['#7bd88f','#ffc93c','#ff8a5c'][i]}">${t}</button>`).join('')}</div>`;
+ app.querySelectorAll('.lv').forEach((b,i)=>b.onclick=()=>go(i));
+}
+function maths(){levels('Maths',L=>{const operations=shuf(['+','+','+','−','−','−','×','×','×','÷','÷','÷']);let index=0;quiz({title:'Maths',total:operations.length,next:()=>mathItem(L,operations[index++])})})}
+function race(){levels('Course',L=>{
+ let p=0,r=0;
+ quiz({title:'Course',total:Infinity,next:()=>mathItem(L),
+  track:()=>`<div class="track"><div class="lane"><span class="car" style="left:${p*.82}%">🏎️</span><i>🏁</i></div><div class="lane"><span class="car" style="left:${r*.82}%">🚙</span><i>🏁</i></div></div>`,
+  hook:g=>{g?p+=20:r+=25;if(p>=100)return 'Tu as gagné la course ! 🏆';if(r>=100)return 'Le rival a gagné. Réessaie, tu peux le battre !'}});
+})}
+
+function cards(title,list,opts){
+ app.innerHTML=`${bar(title)}<div class="grid2">${list.map((x,i)=>`<button class="tile2${x.lang==='ar-MA'?' arabic-card':''}" data-i="${i}" lang="${x.lang||'fr-FR'}" dir="${x.lang==='ar-MA'?'rtl':'auto'}"><b>${x.t||x.e}</b><small>${x.t?x.e+' '+x.n:x.n}</small></button>`).join('')}</div><div class="info" id="info" aria-live="polite">Touche une carte pour l’écouter.</div>${list.some(x=>x.lang==='ar-MA')?'<p class="why" id="speechStatus" lang="fr" aria-live="polite">L’écoute utilise une voix arabe installée sur cet appareil.</p>':''}<a class="info-source" id="infoSource" hidden target="_blank" rel="noopener noreferrer"></a><button class="play" id="play">🎮 Jouer au quiz</button>`;
+ app.querySelectorAll('.tile2').forEach(b=>b.onclick=()=>{const x=list[b.dataset.i];
+  const info=document.getElementById('info');info.textContent=`${x.e} ${x.n} : ${x.f}`;info.lang=x.lang||'fr-FR';info.dir=x.lang==='ar-MA'?'rtl':'auto';
+  const source=document.getElementById('infoSource');source.hidden=!x.sourceUrl;if(x.sourceUrl){source.href=x.sourceUrl;source.textContent=`Source : ${x.source}`;source.lang='fr'}
+  if(x.sayParts)saySequence(x.sayParts,x.lang);else say(x.say|| (x.t?x.f:`${x.n}. ${x.f}`),x.lang||'fr-FR')});
+ document.getElementById('play').onclick=()=>quiz({title,next:mk(list,opts)});
+}
+function articulation(){
+ let selected=0;
+ const render=()=>{
+  const item=ARTICULATION_WORDS[selected];
+  app.innerHTML=`${bar('Articulation')}<aside class="teacher-panel"><div class="teacher-avatar">${TEACHER_AVATAR}</div><div class="teacher-copy"><span class="teacher-label">Le conseil du professeur</span><p class="teacher-message">Écoute le mot, puis répète-le doucement syllabe par syllabe.</p></div></aside><div class="card"><div class="big">${item.letter}</div><p class="q">${item.word}</p><div class="syllable-display" aria-label="Découpage en syllabes">${item.syllables.map((syllable,index)=>`<button class="syllable-button" type="button" data-syllable="${index}" aria-label="Écouter la syllabe ${syllable}">${syllable}</button>`).join('')}</div><p class="articulation-help">La lettre au-dessus est la première lettre du mot. Touche une syllabe pour l’entendre seule.</p><div class="opts"><button class="opt" id="letterName" type="button">🔤 Nom de la lettre</button><button class="opt" id="sayWord" type="button">🔊 Écouter le mot</button><button class="opt" id="saySlow" type="button">🐢 Mot lentement</button><button class="opt" id="sayParts" type="button">🧩 Écouter les syllabes</button></div><p class="why" id="speechStatus" aria-live="polite">Choisis une syllabe ou un bouton d’écoute.</p></div><div class="pronunciation-grid" aria-label="Choisir un mot">${ARTICULATION_WORDS.map((word,index)=>`<button class="pronunciation-choice" type="button" data-word="${index}" aria-pressed="${index===selected}"><b>${word.letter}</b><span>${word.word}</span></button>`).join('')}</div>`;
+  app.querySelectorAll('.pronunciation-choice').forEach(button=>button.onclick=()=>{selected=Number(button.dataset.word);render()});
+  app.querySelectorAll('.syllable-button').forEach(button=>button.onclick=()=>say(item.syllables[Number(button.dataset.syllable)],'fr-FR',.72));
+  document.getElementById('letterName').onclick=()=>say(item.letter,'fr-FR',.8);
+  document.getElementById('sayWord').onclick=()=>say(item.word,'fr-FR');
+  document.getElementById('saySlow').onclick=()=>say(item.word,'fr-FR',.68);
+  document.getElementById('sayParts').onclick=()=>say(item.syllables.join(', '),'fr-FR',.72);
+ };
+ render();
+}
+function values(){quiz({title:'Valeurs',total:VALUES.length,next:(()=>{let s=shuf(VALUES),i=0;return()=>s[i++]})()})}
+const MEMORY_SYMBOLS=['🍎','🐶','⭐','🚗','🌙','⚽','🐟','📚'];
+let memoryRound=0;
+function memory(){
+ const round=++memoryRound;
+ const deck=shuf(MEMORY_SYMBOLS.flatMap((symbol,pair)=>[{symbol,pair},{symbol,pair}]));
+ const open=[],matched=new Set();let moves=0;
+ const render=message=>{
+  const found=matched.size/2;
+  app.innerHTML=`${bar('Memory',`⭐ ${found}/${MEMORY_SYMBOLS.length}`)}<p class="q" style="text-align:center">Retourne les cartes et retrouve les paires !</p><div class="memory-stats"><span>Coups : ${moves}</span><span>Paires : ${found}/${MEMORY_SYMBOLS.length}</span></div><div class="memory-grid">${deck.map((card,i)=>{const shown=matched.has(i)||open.includes(i);return `<button class="memory-card${shown?' revealed':''}${matched.has(i)?' matched':''}" data-index="${i}" aria-label="${shown?`Carte ${card.symbol}`:`Carte cachée ${i+1}`}" aria-pressed="${shown}" ${matched.has(i)?'disabled':''}>${shown?card.symbol:'?'}</button>`}).join('')}</div><p class="why" aria-live="polite">${message||'Tu peux retourner deux cartes à la fois.'}</p><button class="play" id="restart">Mélanger et rejouer 🔀</button>`;
+  app.querySelectorAll('.memory-card:not(:disabled)').forEach(button=>button.onclick=()=>{
+   const index=Number(button.dataset.index);
+   if(open.includes(index)||open.length===2)return;
+   open.push(index);render();
+   if(open.length!==2)return;
+   moves++;
+   const [first,second]=open;
+   if(deck[first].pair===deck[second].pair){
+    matched.add(first);matched.add(second);open.length=0;stars++;
+    if(matched.size===deck.length){render(`Bravo ! Tu as retrouvé toutes les paires en ${moves} coups ! 🏆`);return}
+    render('Bravo, tu as trouvé une paire ! ✨');return;
+   }
+   render('Pas la même paire : observe bien les cartes.');
+   window.setTimeout(()=>{if(memoryRound!==round)return;open.length=0;render()},850);
+  });
+  document.getElementById('restart').onclick=memory;
+ };
+ render();
+}
+
+const MODULES=[
+['🧮','Maths','#ffc93c',maths],['🏎️','Course','#ff8a5c',race],['🔤','Lettres','#4cc9f0',()=>cards('Lettres',LETTERS,{key:x=>x.t,q:'Par quelle lettre commence ce mot ?'})],
+['🔊','Articulation','#ffcf70',articulation],
+['🇬🇧','Anglais','#8fe3ff',()=>cards('Anglais',ENGLISH_LETTERS,{key:x=>x.t,q:x=>`Which letter starts the word “${x.n.split(' — ')[0]}”?`})],
+['ع','العربية','#c8a2ff',()=>cards('العربية',ARABIC_LETTERS,{key:x=>x.t,q:x=>`ما الحرف الأول في كلمة ${x.n.split(' — ')[0]}؟`})],
+['🦁','Animaux','#7bd88f',()=>cards('Animaux',ANIMALS)],['📖','Vocabulaire','#c8a2ff',()=>cards('Vocabulaire',WORDS)],['🤝','Valeurs','#ff9ec4',values],
+['🌟','Célèbres','#9be3d0',()=>cards('Célèbres',FAMOUS,{q:x=>escapeHTML(x.f)+' Qui est-ce ?',big:x=>x.e})],['🧠','Memory','#f7a8d8',memory]];
+const CONTENT_KEY='petit-genie-content-v1';
+const CONTENT_COLLECTIONS={ANIMALS,FAMOUS,WORDS,LETTERS,ENGLISH_LETTERS,ARABIC_LETTERS};
+const SOURCE_HOSTS=['nationalzoo.si.edu','britannica.com','bas.ac.uk','noaa.gov','allaboutbirds.org','sandiegozoo.org','nobelprize.org','si.edu'];
+const DEFAULT_FEATURED={title:'Le lion, un grand félin',text:'Le lion est un grand félin. Le mâle porte généralement une crinière.',source:'Smithsonian National Zoo',sourceUrl:'https://nationalzoo.si.edu/animals/lion'};
+let featured=DEFAULT_FEATURED;
+let revision='contenu intégré';
+let lastUpdated='';
+let syncMessage=navigator.onLine?'Connexion disponible · vérification des nouveautés…':'Hors connexion · les leçons restent disponibles.';
+function formatUpdateDate(value){return value?new Date(value).toLocaleDateString('fr-FR'):'date inconnue'}
+function offlineMessage(){return lastUpdated?`Hors connexion · contenu du ${formatUpdateDate(lastUpdated)} disponible.`:'Hors connexion · les leçons intégrées restent disponibles.'}
+function allowedSource(value){
+ try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password&&SOURCE_HOSTS.some(host=>url.hostname===host||url.hostname.endsWith('.'+host))?url.href:null}catch(error){return null}
+}
+function validFeed(data){
+ if(!data||data.schemaVersion!==1||typeof data.revision!=='string'||!/^20\d{2}-\d{2}-\d{2}\.\d+$/.test(data.revision)||!Number.isFinite(Date.parse(data.updatedAt))||!Array.isArray(data.updates)||data.updates.length>20)return false;
+ if(!data.featured||typeof data.featured.title!=='string'||data.featured.title.length>100||typeof data.featured.text!=='string'||data.featured.text.length>400||typeof data.featured.source!=='string'||data.featured.source.length>100||!allowedSource(data.featured.sourceUrl)||/[<>]/.test(data.featured.title+data.featured.text+data.featured.source))return false;
+ const seen=new Set();
+ return data.updates.every(update=>{
+  if(!update||!Object.prototype.hasOwnProperty.call(CONTENT_COLLECTIONS,update.collection)||typeof update.key!=='string'||typeof update.fact!=='string'||update.fact.length>400||typeof update.source!=='string'||update.source.length>100||/[<>]/.test(update.fact+update.source)||!allowedSource(update.sourceUrl))return false;
+  const id=update.collection+':'+update.key;
+  if(seen.has(id))return false;
+  seen.add(id);
+  return CONTENT_COLLECTIONS[update.collection].some(item=>item.n===update.key||item.t===update.key);
+ });
+}
+function applyFeed(data){
+ data.updates.forEach(update=>{
+  const item=CONTENT_COLLECTIONS[update.collection].find(entry=>entry.n===update.key||entry.t===update.key);
+  item.f=update.fact;item.source=update.source;item.sourceUrl=allowedSource(update.sourceUrl);
+ });
+ featured=data.featured;revision=data.revision;lastUpdated=data.updatedAt;
+}
+function renderFeatured(){
+ const box=document.getElementById('featured');if(!box)return;
+ box.innerHTML='<span class="featured-label">La découverte du jour · sources vérifiées</span><h2></h2><p></p><a class="source-link" target="_blank" rel="noopener noreferrer"></a>';
+ box.querySelector('h2').textContent=featured.title;
+ box.querySelector('p').textContent=featured.text;
+ const link=box.querySelector('a');link.href=allowedSource(featured.sourceUrl);link.textContent=`Source : ${featured.source}`;
+}
+function updateStatus(message=syncMessage){
+ syncMessage=message;
+ const status=document.getElementById('syncMessage');if(status)status.textContent=message;
+ const row=document.getElementById('syncStatus');if(row)row.classList.toggle('offline',!navigator.onLine);
+}
+async function refreshContent(){
+ if(!navigator.onLine){updateStatus(offlineMessage());return}
+ updateStatus('Recherche de nouveautés…');
+ try{
+  const response=await fetch('./petit-genie-content.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error(`Le flux de contenu répond ${response.status}`);
+  const data=await response.json();
+  if(!validFeed(data))throw new Error('Le flux de contenu ne respecte pas le format ou les sources autorisées');
+  applyFeed(data);
+  const servedFromOfflineCache=response.headers.get('X-Petit-Genie-Cache')==='offline';
+  let saved=true;
+  try{localStorage.setItem(CONTENT_KEY,JSON.stringify(data))}catch(error){saved=false;console.warn('Impossible de conserver les nouveautés sur cet appareil.',error)}
+  updateStatus(`${servedFromOfflineCache?'Hors ligne':'Contenu actualisé'} · ${formatUpdateDate(data.updatedAt)}${saved?'':' · non enregistré pour le hors ligne'}`);
+  if(document.getElementById('syncStatus')){renderFeatured();home()}
+ }catch(error){
+  console.warn('Actualisation du contenu indisponible :',error);
+  updateStatus(`Mise à jour indisponible · contenu ${revision} conservé hors ligne.`);
+ }
+}
+try{
+ const cached=localStorage.getItem(CONTENT_KEY);
+ if(cached){const data=JSON.parse(cached);if(validFeed(data)){applyFeed(data);if(!navigator.onLine)syncMessage=offlineMessage()}else console.warn('Le contenu enregistré est invalide et a été ignoré.')}
+}catch(error){console.warn('Impossible de lire le contenu enregistré.',error)}
+function home(){
+ try{speechSynthesis.cancel()}catch(e){}
+ app.innerHTML=`<div class="head"><div class="brand-lockup"><span class="brand-mark" aria-hidden="true">A</span><div class="brand-copy"><span class="brand-name">Abdou</span><h1>Petit Génie</h1></div></div><span class="badge">⭐ ${stars}</span></div><p class="hello">Joue, apprends et gagne des étoiles !</p><p class="sync-status" id="syncStatus" role="status"><span id="syncMessage">${escapeHTML(syncMessage)}</span><button type="button" onclick="refreshContent()">Actualiser</button></p><section class="featured" id="featured" aria-label="Découverte du jour"></section><div class="grid">${MODULES.map((m,i)=>`<button class="tile" style="--c:${m[2]}" data-i="${i}"${m[1]==='العربية'?' lang="ar" dir="rtl"':''}><span>${m[0]}</span>${m[1]}</button>`).join('')}</div>`;
+ renderFeatured();
+ app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>MODULES[b.dataset.i][3]());
+}
+home();
+if('serviceWorker'in navigator&&(location.pathname.endsWith('/')||location.pathname.endsWith('/index.html')))navigator.serviceWorker.register('./service-worker.js').catch(error=>{console.warn('Le mode hors ligne avancé ne peut pas être activé.',error);updateStatus('Le cache hors ligne ne peut pas être activé ici.')});
+window.addEventListener('online',refreshContent);
+window.addEventListener('offline',()=>updateStatus(offlineMessage()));
+if(navigator.onLine)refreshContent();
+window.setInterval(()=>{if(navigator.onLine)refreshContent()},6*60*60*1000);
+</script>
+</body>
+</html>

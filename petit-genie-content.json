@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "revision": "2026-12-07.1",
+  "updatedAt": "2026-12-07T22:30:00Z",
+  "featured": {
+    "title": "Marie Curie, deux fois récompensée",
+    "text": "Marie Curie a reçu le prix Nobel de physique en 1903 et celui de chimie en 1911.",
+    "source": "Nobel Prize",
+    "sourceUrl": "https://www.nobelprize.org/prizes/chemistry/1911/summary/"
+  },
+  "updates": [
+    {
+      "collection": "ANIMALS",
+      "key": "Lion",
+      "fact": "Le lion est un grand félin. Les lions vivent souvent en groupes familiaux.",
+      "source": "Smithsonian National Zoo",
+      "sourceUrl": "https://nationalzoo.si.edu/animals/lion"
+    },
+    {
+      "collection": "FAMOUS",
+      "key": "Marie Curie",
+      "fact": "Marie Curie a reçu le prix Nobel de physique en 1903 et celui de chimie en 1911.",
+      "source": "Nobel Prize",
+      "sourceUrl": "https://www.nobelprize.org/prizes/chemistry/1911/summary/"
+    },
+    {
+      "collection": "FAMOUS",
+      "key": "Malala Yousafzai",
+      "fact": "Malala Yousafzai a reçu le prix Nobel de la paix en 2014 pour son engagement en faveur de l’éducation.",
+      "source": "Nobel Prize",
+      "sourceUrl": "https://www.nobelprize.org/prizes/peace/2014/summary/"
+    }
+  ]
+}
